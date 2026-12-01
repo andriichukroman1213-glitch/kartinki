@@ -20,15 +20,20 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'testt_db'
+    host: 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com',
+    user: '3pzKYakGSyC7197.root',
+    password: 'tl5yUqdSFwBt48MN',
+    database: 'test',
+    port: 4000,
+    ssl: {
+        minVersion: 'TLSv1.2',
+        rejectUnauthorized: true
+    }
 });
 
 db.connect((err) => {
     if (err) throw err;
-    console.log('Підключено до бази даних MySQL!');
+    console.log('Підключено до хмарної бази даних TiDB Cloud!');
 });
 
 app.get('/', (req, res) => {
@@ -108,6 +113,5 @@ app.post('/edit/:id', upload.single('image'), (req, res) => {
     }
 });
 
-app.listen(3000, () => {
-    console.log('Сервер працює на http://localhost:3000');
+app.listen(process.env.PORT, () => {
 });
