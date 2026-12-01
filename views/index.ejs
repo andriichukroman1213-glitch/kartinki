@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>тестт</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header>
+        <h1>картинки</h1>
+        <a href="/admin" class="btn">Адмін-панель</a>
+    </header>
+
+    <main class="posts-container">
+        <% posts.forEach(post => { %>
+            <div class="poster-card">
+                <div class="menu-container">
+                    <button class="menu-btn" onclick="toggleMenu(event, '<%= post.id %>')">⋮</button>
+                    <div id="menu-<%= post.id %>" class="dropdown-menu">
+                        <a href="/edit/<%= post.id %>">Редагувати</a>
+                        <form action="/delete/<%= post.id %>" method="POST" style="margin: 0;">
+                            <button type="submit" class="delete-btn">Видалити</button>
+                        </form>
+                    </div>
+                </div>
+
+                <img src="<%= post.image %>" alt="Плакат">
+                <p><%= post.text %></p>
+            </div>
+        <% }) %>
+    </main>
+
+    <script>
+        function toggleMenu(event, id) {
+            event.stopPropagation();
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                if (menu.id !== 'menu-' + id) menu.style.display = 'none';
+            });
+            
+            const menu = document.getElementById('menu-' + id);
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        window.onclick = function() {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.style.display = 'none';
+            });
+        };
+    </script>
+</body>
+</html>

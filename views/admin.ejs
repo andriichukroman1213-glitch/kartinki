@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін тестт</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Додати новий плакат</h2>
+        <form action="/add-post" method="POST" enctype="multipart/form-data">
+            <input type="text" name="text" placeholder="Текст плаката" required>
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Опублікувати</button>
+        </form>
+        <a href="/">На головну</a>
+    </div>
+</body>
+</html>
